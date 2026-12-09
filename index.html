@@ -103,11 +103,14 @@
   .title__body .v-lede { margin-top: var(--v-5); max-width: 40ch; color: var(--v-ink); }
   .title__body .v-lede b { font-weight: 600; }
   .title__cta { margin-top: var(--v-5); display: flex; flex-direction: column; align-items: flex-start; gap: var(--v-4); }
-  /* плашка «для кого демо»: статичная, в палитре сайта */
-  .title__body .demo-for { display: inline-flex; align-items: center; gap: .6em; margin: 0 0 var(--v-4); padding: .5em .9em;
-    font-size: var(--v-t-xs); color: var(--v-ink); background: var(--v-surface);
-    border: 1px solid var(--v-hair-strong); border-radius: var(--v-radius); box-shadow: var(--v-e1); }
-  .title__body .demo-for::before { content: ""; flex: none; width: .55em; height: .55em; border-radius: 50%; background: var(--v-accent); }
+  /* контакты в шапке: телефон (tel:) и кнопка Telegram */
+  .title__head { flex-wrap: wrap; align-items: center; row-gap: var(--v-3); }
+  .title__tagline { margin-right: auto; }
+  .title__contacts { display: flex; align-items: center; gap: var(--v-4); }
+  .title__tel { font-family: var(--v-font-display); font-weight: 600; font-size: var(--v-t-base); letter-spacing: .01em;
+    text-decoration: none; color: var(--v-ink); white-space: nowrap; }
+  .title__tel:hover { color: var(--v-accent); }
+  .title__tg { padding: .5em 1.1em; font-size: var(--v-t-sm); white-space: nowrap; }
   /* цена одной колонкой под кнопкой, на плашке бумаги: никогда не лежит на фото */
   .title__price { font-size: var(--v-t-base); line-height: 1.45; max-width: 40ch; color: var(--v-ink); text-wrap: pretty;
     background: rgb(238 240 242 / .92); border: 1px solid var(--v-hair-strong); border-radius: var(--v-radius); padding: .7rem .95rem .75rem; }
@@ -125,9 +128,10 @@
       linear-gradient(to top, rgb(238 240 242 / .97) 0%, rgb(238 240 242 / .97) 48%, rgb(238 240 242 / .8) 56%, rgb(238 240 242 / 0) 66%),
       linear-gradient(to bottom, rgb(238 240 242 / .75) 0%, rgb(238 240 242 / 0) 14%); }
     .cover .title { padding-top: var(--v-5); padding-bottom: var(--v-4); justify-content: flex-start; }
-    .title__head { flex-direction: column; gap: var(--v-1); }
+    .title__head { flex-direction: column; gap: var(--v-1); align-items: stretch; }
+    .title__tagline { display: none; }
+    .title__contacts { justify-content: space-between; gap: var(--v-3); }
     .title__body { margin-top: auto; padding-block: 0 var(--v-4); }
-    .title__body .demo-for { margin-bottom: var(--v-3); padding: .4em .7em; font-size: .68rem; }
     .title__body .v-label { margin-bottom: var(--v-3); }
     .title__body h1 { font-size: clamp(2rem, 1.1rem + 5.4vw, 3rem); max-width: none; }
     .title__body .v-lede { margin-top: var(--v-3); font-size: var(--v-t-base); }
@@ -142,8 +146,10 @@
   }
   @media (max-width: 600px) {
     .cover .title { padding-top: var(--v-4); }
-    .title__head { flex-direction: row; align-items: baseline; padding-bottom: var(--v-3); }
+    .title__head { flex-direction: row; align-items: center; padding-bottom: var(--v-3); }
     .title__head .v-label { font-size: .68rem; }
+    .title__tel { font-size: var(--v-t-sm); }
+    .title__tg { padding: .45em .9em; font-size: var(--v-t-xs); }
     .cover__back { top: -17svh; }
     .title__price span { display: none; }
   }
@@ -417,10 +423,13 @@
         <div class="v-wrap title">
           <div class="title__head">
             <a class="title__mark" href="#top"><i aria-hidden="true"></i>Свой дом</a>
-            <span class="v-label">Строительство по этапам</span>
+            <span class="v-label title__tagline">Строительство по этапам</span>
+            <div class="title__contacts">
+              <a class="title__tel" href="tel:+79001234567">+7 900 123-45-67</a>
+              <a class="v-btn title__tg" href="https://t.me/svoydom_petrozavodsk" target="_blank" rel="noopener">Telegram</a>
+            </div>
           </div>
           <div class="title__body" data-v-cue="0 0.8 0">
-            <p class="demo-for">Демо для ringofran80 · по заказу «Создание сайта-визитки для компании»</p>
             <span class="v-label">Каркасные дома и бани · по этапам</span>
             <h1 class="v-display" data-v-kinetic="lines">Дома для семьи в Петрозаводске – каждый этап принимаете сами</h1>
             <p class="v-lede">Смотрите стройку по главам: фундамент, коробка, кровля, отделка, сдача по акту. <b>Договор и смета до первого платежа</b>.</p>
